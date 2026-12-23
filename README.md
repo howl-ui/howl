@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="https://github.com/howl-ui/howl/releases/latest"><img src="https://img.shields.io/github/v/release/howl-ui/howl?style=flat-square&color=cf1f36&label=version" alt="Latest version"></a>
-  <a href="https://github.com/howl-ui/howl/stargazers"><img src="https://img.shields.io/github/stars/howl-ui/howl?style=flat-square&color=f2c14e" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-15281f?style=flat-square" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/Windows-x64-15281f?style=flat-square" alt="Windows, 64-bit">
   <img src="https://img.shields.io/badge/Electron-Svelte%205-15281f?style=flat-square" alt="Built with Electron and Svelte 5">
