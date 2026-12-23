@@ -102,7 +102,7 @@ clear it or turn it off.
 
 ## Install it
 
-1. Download **`Howl-1.0.1-win-x64.msi`** from the [latest release](https://github.com/howl-ui/howl/releases/latest).
+1. Download **`Howl-1.0.2-win-x64.msi`** from the [latest release](https://github.com/howl-ui/howl/releases/latest).
 2. Open it. Windows may say it doesn't know the publisher, because the installer isn't signed (that
    costs money every year). Choose **More info**, then **Run anyway**.
 3. Open Howl and sign in to SoundCloud.

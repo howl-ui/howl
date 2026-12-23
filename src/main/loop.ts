@@ -3,7 +3,7 @@ import type { Loop, LoopMark, PlayerNow } from '@shared/listening'
 import { trackKey } from '@shared/now-playing'
 import type { NowPlaying } from '@shared/now-playing'
 import { getNowPlaying, onNowPlayingChange } from './now-playing'
-import { askPlayer, forgetElements } from './player'
+import { askPlayer } from './player'
 
 /**
  * Repeating a part of a song, from A to B (CLAUDE.md §24).
@@ -89,8 +89,6 @@ function notice(playing: NowPlaying | null): void {
     const expected = asked.time + ((Date.now() - asked.at) / 1000) * asked.rate
     if (Math.abs(playing.elapsed - expected) < DRIFT_S) return
   }
-  // Another song's player, perhaps, on the same track: look for it again.
-  forgetElements()
   void follow(null)
 }
 

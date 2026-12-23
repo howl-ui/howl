@@ -1760,9 +1760,16 @@ Rules that hold this together:
   §7 the fork makes on purpose, and only through `main/player.ts`: `callPlayer` runs one function on
   the media elements through the debugger, to set `playbackRate` or `currentTime`. No script stays in
   the page, nothing is written to its DOM, no control is pressed. The debugger attaches only when
-  the speed is not 1× (or has just been put back), a loop is set or the pill's line is let go, and lets go 3 s after the last
-  use. Never attach it otherwise: with none of them, the page must be exactly the base's. SoundCloud
+  the speed is not 1× (or has just been put back), a loop is set or the pill's line is let go. It stays
+  while the speed is not 1×, and otherwise lets go 10 minutes after the last use.
+  Never attach it otherwise: with none of them, the page must be exactly the base's. SoundCloud
   could notice a track finishing early.
+- **Finding the player freezes SoundCloud's page for 1 to 3 s** (`Runtime.queryObjects` collects its
+  garbage first; measured 2026-12-23), so it is done once per page, a second after the page has
+  loaded, and the list is kept. It was once done three times at every start of a song, and a press on
+  pause then waited up to 2.8 s. `main/player.ts` searches again only while something plays that is
+  not on the list. Never search because a song started, and never let go to be tidy. Time a change
+  there on SoundCloud's own page: on an empty one the search takes 21 ms.
 - **A song can have a sound of its own** (`songs` in fx.json, by `trackKey`, 1,000 at most). While
   that song is loaded, playing or not, `state` is its sound and every edit goes to it; the sound for
   everything else (`everywhere`) waits untouched. Anything reading the sound reads `state`.

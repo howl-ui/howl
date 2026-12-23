@@ -3,6 +3,11 @@
 Howl is a fork of [BetterSoundCloud](https://github.com/AlirezaKJ/BetterSoundCloud). Its own
 versions start at 1.0.0; everything below that entry is BetterSoundCloud's history.
 
+## 1.0.2 (2026-12-23)
+
+- **Play and pause answer at once** with the speed changed: Howl froze SoundCloud's page for up to
+  three seconds each time a song started, and a press in that time had to wait.
+
 ## 1.0.1 (2026-12-23)
 
 - **Long lists scroll smoothly**: a profile's tracks, likes, search results and followers slowed down

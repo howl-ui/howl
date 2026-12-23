@@ -13,6 +13,8 @@ class FakeDebugger extends EventEmitter {
   attach = vi.fn()
   detach = vi.fn()
   players = 1
+  /** Whether a player on the list is the one playing. */
+  playing = true
   rates: [number, boolean][] = []
   queries = 0
   fail = false
@@ -26,6 +28,7 @@ class FakeDebugger extends EventEmitter {
       }
       if (method === 'Runtime.callFunctionOn') {
         const [rate, keep] = params.arguments ?? []
+        if (!rate) return Promise.resolve({ result: { value: this.playing } })
         this.rates.push([rate?.value as number, keep?.value as boolean])
         return Promise.resolve({ result: { value: this.players } })
       }
@@ -67,15 +70,14 @@ describe('playback speed', () => {
     expect(page.attach).not.toHaveBeenCalled()
   })
 
-  it('sets the speed, then lets the page go', async () => {
+  it('sets the speed, and keeps hold of the player for as long as it is not normal', async () => {
     const { page, setSpeed, getSpeedStatus } = await load()
     setSpeed({ rate: 1.25, keepPitch: false })
     await settle()
     expect(page.rates).toEqual([[1.25, false]])
     expect(getSpeedStatus()).toBe('on')
+    await vi.advanceTimersByTimeAsync(60 * 60_000)
     expect(page.detach).not.toHaveBeenCalled()
-    await vi.advanceTimersByTimeAsync(3_000)
-    expect(page.detach).toHaveBeenCalledOnce()
   })
 
   it('ends on the newest speed of a dragged slider, looking for the player once', async () => {
@@ -89,14 +91,89 @@ describe('playback speed', () => {
     expect(page.queries).toBe(1)
   })
 
-  it('looks for a new player when something starts playing, and again a moment later', async () => {
+  // Each search stops SoundCloud's page for most of a second.
+  it('does not search again when a player it knows starts, however often', async () => {
+    const { contents, page, setSpeed } = await load()
+    setSpeed({ rate: 0.8, keepPitch: true })
+    await settle()
+    for (let press = 0; press < 5; press++) {
+      contents.emit('media-started-playing')
+      await vi.advanceTimersByTimeAsync(2_000)
+    }
+    expect(page.queries).toBe(1)
+    expect(page.rates.every(([rate]) => rate === 0.8)).toBe(true)
+  })
+
+  it('searches once when what started is not a player it knows', async () => {
+    const { contents, page, setSpeed } = await load()
+    setSpeed({ rate: 0.8, keepPitch: true })
+    await settle()
+    page.playing = false
+    contents.emit('media-started-playing')
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(page.queries).toBe(2)
+  })
+
+  it('still finds a new player that started while the last one was ending', async () => {
     const { contents, page, setSpeed } = await load()
     setSpeed({ rate: 0.8, keepPitch: true })
     await settle()
     contents.emit('media-started-playing')
-    await vi.advanceTimersByTimeAsync(1_500)
-    expect(page.queries).toBe(4)
-    expect(page.rates.every(([rate]) => rate === 0.8)).toBe(true)
+    await settle()
+    page.playing = false
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(page.queries).toBe(2)
+  })
+
+  it('does not search for a paused song once it knew the player it was on', async () => {
+    const { contents, page, setSpeed } = await load()
+    setSpeed({ rate: 0.8, keepPitch: true })
+    await settle()
+    contents.emit('media-started-playing')
+    await vi.advanceTimersByTimeAsync(2_000)
+    page.playing = false
+    setSpeed({ rate: 0.9, keepPitch: true })
+    await settle()
+    expect(page.queries).toBe(1)
+  })
+
+  it('does not search when play is followed at once by pause', async () => {
+    const { contents, page, setSpeed } = await load()
+    setSpeed({ rate: 0.8, keepPitch: true })
+    await settle()
+    contents.emit('media-started-playing')
+    await vi.advanceTimersByTimeAsync(100)
+    page.playing = false
+    contents.emit('media-paused')
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(page.queries).toBe(1)
+  })
+
+  it('goes on looking for a new player when the last song stops after it started', async () => {
+    const { contents, page, setSpeed } = await load()
+    setSpeed({ rate: 0.8, keepPitch: true })
+    await settle()
+    contents.emit('media-started-playing')
+    await vi.advanceTimersByTimeAsync(5_000)
+    contents.emit('media-started-playing')
+    await vi.advanceTimersByTimeAsync(100)
+    page.playing = false
+    contents.emit('media-paused')
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(page.queries).toBe(2)
+  })
+
+  it('finds the player as a page loads, before anything is pressed', async () => {
+    const { contents, page, setSpeed } = await load()
+    setSpeed({ rate: 0.8, keepPitch: true })
+    await settle()
+    contents.emit('did-navigate')
+    contents.emit('did-finish-load')
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(page.queries).toBe(2)
+    contents.emit('media-started-playing')
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(page.queries).toBe(2)
   })
 
   it('waits for a player when there is none yet', async () => {
@@ -106,24 +183,27 @@ describe('playback speed', () => {
     await settle()
     expect(getSpeedStatus()).toBe('waiting')
     page.players = 1
+    page.playing = false
     contents.emit('media-started-playing')
     await settle()
     expect(getSpeedStatus()).toBe('on')
   })
 
-  it('puts the player back at 1x and leaves at once', async () => {
+  it('puts the player back at 1x, then leaves it alone and lets go in a while', async () => {
     const { page, setSpeed, getSpeedStatus, lookAgain } = await load()
     setSpeed({ rate: 0.8, keepPitch: false })
     await settle()
     setSpeed({ rate: 1, keepPitch: true })
     await settle()
     expect(page.rates.at(-1)).toEqual([1, true])
-    expect(page.detach).toHaveBeenCalledOnce()
     expect(getSpeedStatus()).toBe('off')
     const asked = page.sendCommand.mock.calls.length
     lookAgain()
     await vi.advanceTimersByTimeAsync(5_000)
     expect(page.sendCommand.mock.calls.length).toBe(asked)
+    expect(page.detach).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(10 * 60_000)
+    expect(page.detach).toHaveBeenCalledOnce()
   })
 
   it('has nothing to put back in a new document', async () => {
