@@ -1,0 +1,227 @@
+/*
+ * The theming public API.
+ *
+ * These custom properties and the `data-bsc-*` attributes in the markup are the
+ * versioned contract that user themes target. Svelte's generated hash classes
+ * (`.s-AbC123`) change between builds and must never be targeted by a theme — that is
+ * documented for theme authors in docs/CUSTOM_THEMES.md.
+ *
+ * Svelte scopes CSS in the ordinary document rather than a shadow root, so a user
+ * theme's `[data-bsc-header] { background: ... }` still matches. That property is the
+ * reason Svelte was chosen over Lit.
+ *
+ * The defaults are declared on `:where(:root)`, which has no specificity, so a theme's plain
+ * `:root { --bsc-accent: … }` always wins. It has to be that way round: a theme reaches our views
+ * through `insertCSS`, and Chromium puts inserted sheets BEFORE the document's own in the cascade,
+ * so at equal specificity these defaults would win and every theme would be ignored (measured,
+ * 2026-10-27: Hover's green accent never showed until this changed).
+ */
+
+:where(:root) {
+  --bsc-bg-primary: #f2f2f2;
+  --bsc-bg-secondary: #ffffff;
+  --bsc-bg-hover: rgb(0 0 0 / 8%);
+  --bsc-text-primary: #1a1a1a;
+  --bsc-text-secondary: #5c5c5c;
+  --bsc-text-disabled: #a8a8a8;
+  /*
+   * Howl's red, the blood's, deepened for light backgrounds: a focus ring, a tick or an "on" state
+   * needs 3:1 against --bsc-bg-primary (WCAG 2.2 AA; themes.test.ts holds both modes to it).
+   * SoundCloud's own page keeps its orange.
+   */
+  --bsc-accent: #cf1f36;
+  /*
+   * The keyboard focus ring, on every control we draw. It follows the accent, so a theme that
+   * recolours the accent recolours focus with it; a theme whose accent cannot stand 3:1 against
+   * --bsc-bg-primary sets this one apart, rather than erase the only sign of where the keyboard is.
+   */
+  --bsc-focus: var(--bsc-accent);
+  --bsc-border: rgb(0 0 0 / 12%);
+  --bsc-danger: #d33;
+
+  /* The rail and the frame around the page's card, a step behind the card itself. */
+  --bsc-frame: color-mix(in srgb, var(--bsc-bg-primary) 90%, #000);
+  --bsc-header-bg: var(--bsc-frame);
+  /*
+   * What a view's own page is painted with, under everything in it. Our bar sets it to
+   * transparent while the window has glass under it (glassHeaderCss in main/content-css.ts);
+   * otherwise it is just the background colour.
+   */
+  --bsc-page-bg: var(--bsc-bg-primary);
+  --bsc-header-height: 32px;
+
+  /* Controls, and the cards and menus they sit in. The window's own cards use 18px too
+     (PAGE_RADIUS in main/window.ts). */
+  --bsc-radius: 12px;
+  --bsc-radius-large: 18px;
+  --bsc-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root) {
+    --bsc-bg-primary: #121212;
+    --bsc-bg-secondary: #1c1c1c;
+    --bsc-bg-hover: rgb(255 255 255 / 10%);
+    --bsc-text-primary: #f2f2f2;
+    --bsc-text-secondary: #a0a0a0;
+    --bsc-text-disabled: #5c5c5c;
+    --bsc-accent: #ff4256;
+    --bsc-frame: color-mix(in srgb, var(--bsc-bg-primary) 55%, #000);
+    --bsc-border: rgb(255 255 255 / 14%);
+  }
+}
+
+/*
+ * Forced colours: Windows contrast themes, and any system that imposes its own palette. The system
+ * replaces our colours whatever we write; naming its colours here keeps what we draw with a
+ * background, a border or an outline — the focus ring, hairlines, the wait line, the accent's
+ * states — in the user's chosen colours instead of letting them sink into Canvas. Hover washes and
+ * the close button's red go: in a contrast theme, focus shows where you are, hover does not.
+ */
+@media (forced-colors: active) {
+  :where(:root) {
+    --bsc-bg-primary: Canvas;
+    --bsc-bg-secondary: Canvas;
+    --bsc-frame: Canvas;
+    --bsc-bg-hover: transparent;
+    --bsc-text-primary: CanvasText;
+    --bsc-text-secondary: CanvasText;
+    --bsc-text-disabled: GrayText;
+    --bsc-accent: Highlight;
+    --bsc-focus: Highlight;
+    --bsc-border: CanvasText;
+    --bsc-danger: transparent;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--bsc-font);
+  color: var(--bsc-text-primary);
+  background: var(--bsc-page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Panels arriving with the motion blur (lib/arrive.ts): from the side, or towards you. Asked for by
+ * name, like the blood and the weather, so it also moves where the system asks for less motion.
+ */
+html[data-arrive='side'] body {
+  animation: bsc-from-side 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-arrive='page'] body {
+  animation: bsc-from-behind 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes bsc-from-side {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateX(80px) scaleX(1.06);
+  }
+}
+
+@keyframes bsc-from-behind {
+  from {
+    opacity: 0;
+    filter: blur(16px);
+    transform: scale(1.05);
+  }
+}
+
+/*
+ * One scrollbar language across the whole product: our own panels and the SoundCloud view
+ * get the same 8px transparent-track treatment. The matching rule for SoundCloud's page is
+ * injected from `applyContentCss` in src/main/window.ts, using literal colours because our
+ * tokens do not exist on their origin.
+ *
+ * Neutral at rest, accent while grabbed — the accent marks a state rather than decorating,
+ * per the Borrowed Accent Rule.
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--bsc-text-disabled);
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--bsc-accent);
+}
+
+/*
+ * One slider across our views: a round-ended 5px rule, the accent up to the value
+ * (`--bsc-range-fill`, which the view sets), and a round knob ringed in the page colour.
+ */
+input[type='range'] {
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--bsc-accent) var(--bsc-range-fill, 0%),
+    var(--bsc-text-disabled) var(--bsc-range-fill, 0%)
+  );
+}
+
+input[type='range']::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--bsc-accent);
+  box-shadow: 0 0 0 2px var(--bsc-bg-primary);
+  appearance: none;
+}
+
+input[type='range']:disabled {
+  cursor: not-allowed;
+}
+
+input[type='range']:disabled::-webkit-slider-runnable-track {
+  background: var(--bsc-text-disabled);
+}
+
+input[type='range']:disabled::-webkit-slider-thumb {
+  background: var(--bsc-text-disabled);
+}
+
+@media (forced-colors: active) {
+  input[type='range'] {
+    forced-color-adjust: none;
+  }
+
+  input[type='range']::-webkit-slider-runnable-track {
+    background: CanvasText;
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    background: Highlight;
+    box-shadow: 0 0 0 2px Canvas;
+  }
+}

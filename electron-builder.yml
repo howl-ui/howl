@@ -1,0 +1,119 @@
+appId: app.howl.desktop
+productName: Howl
+copyright: Copyright © 2023-2026 Alireza Karimi Jafari
+
+directories:
+  output: release
+  buildResources: build-resources
+
+files:
+  - out/**/*
+  - resources/**/*
+  - package.json
+  - '!node_modules/electron/**/*'
+
+# A native addon cannot be loaded from inside app.asar. Electron's loader follows a path into
+# app.asar to app.asar.unpacked, so main/window-glass.ts keeps one path for dev and packaged.
+asarUnpack:
+  - resources/native/**
+
+# Take the Castlabs Widevine build straight out of node_modules rather than a download
+# mirror. `npm install github:castlabs/electron-releases#vXX+wvcus` has already put it
+# there; pointing at it cannot mis-resolve, works offline, and is immune to the v27
+# rename of `electronDownload` -> `electronGet`.
+electronDist: node_modules/electron/dist
+
+# Ported from the v0.7.x forge.config.js FusesPlugin. These run during packing, i.e.
+# BEFORE the afterPack/afterSign hooks below — which is the required order, because
+# flipping a fuse mutates the very bytes a VMP signature covers.
+electronFuses:
+  # Fuse edits invalidate the prebuilt signature; local Apple Silicon builds need a new one.
+  resetAdHocDarwinSignature: true
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+
+# Castlabs is explicit that the ordering differs by platform:
+#   macOS  -> VMP sign BEFORE code signing  (afterPack)
+#   Windows-> VMP sign AFTER  code signing  (afterSign)
+# Two small wrapper files, each one obviously named for the platform it handles. Both
+# call signPackage() in scripts/vmp-sign.js.
+# VMP_SIGN_LATER keeps the second out of the way, for a build that is code-signed afterwards.
+afterPack: scripts/vmp-after-pack.js
+afterSign: scripts/vmp-after-sign.js
+
+# No update feed. BetterSoundCloud's would replace this fork with the original on its next release.
+# To publish updates of your own, name your repository here and in REPO (src/shared/updates.ts).
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  # A ready-made .ico rather than the PNG: electron-builder's PNG-to-ICO tool writes the file and
+  # then crashes on exit (0xC0000005, Node 24, electron-builder 26.15.3, measured 2026-10-27),
+  # failing every Windows build. It holds every size Windows asks for at every display scale, each
+  # drawn for its pixels, from the mark's source (CLAUDE.md §1, "The icons").
+  icon: build-resources/icon.ico
+  artifactName: Howl-${version}-win-${arch}.${ext}
+
+# The installer and the portable build are both .exe files, so each needs its own name: with
+# one shared name the portable build, written second, silently replaced the installer, and
+# latest.yml (which describes the installer, for auto-update) then pointed at the wrong file
+# (measured 2026-10-27).
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  artifactName: Howl-${version}-win-${arch}-setup.${ext}
+
+# `npm run dist:msi` only; not among the targets above. For one user, so Windows asks for no
+# administrator; it opens Howl when it is done. Never change upgradeCode: it is how a newer .msi finds
+# and replaces an older one, instead of installing beside it.
+msi:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  upgradeCode: 7D0B6A52-3C1E-4F7B-9A64-5E2C8B1F0D37
+  artifactName: Howl-${version}-win-${arch}.${ext}
+
+portable:
+  artifactName: Howl-${version}-win-${arch}-portable.${ext}
+
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  icon: resources/icon.icns
+  category: public.app-category.music
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build-resources/entitlements.mac.plist
+  entitlementsInherit: build-resources/entitlements.mac.inherit.plist
+  artifactName: Howl-${version}-mac-${arch}.${ext}
+
+linux:
+  target:
+    - AppImage
+    - deb
+    - rpm
+  # A folder of sizes (16x16.png …), each drawn for its pixels, rather than one PNG shrunk.
+  icon: build-resources/icons
+  category: AudioVideo
+  executableName: howl
+  synopsis: A desktop client for SoundCloud
+  artifactName: Howl-${version}-linux-${arch}.${ext}
+  desktop:
+    entry:
+      Name: Howl
+      Categories: AudioVideo;Audio;Music;
+      StartupWMClass: Howl

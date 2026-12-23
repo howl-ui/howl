@@ -1,0 +1,32 @@
+name: Something's broken
+description: Tell me what went wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect instead? A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Howl's version
+      description: Settings → About
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Windows 11
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: Before sending
+      options:
+        - label: I looked at the questions in the README
+        - label: There's no password or sign-in cookie in what I pasted
+          required: true

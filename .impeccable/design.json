@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T12:00:00.000Z",
+  "title": "Design System: BetterSoundCloud",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "SoundCloud Orange",
+        "canonical": "#f50",
+        "tonalRamp": [
+          "#331100",
+          "#5c1f00",
+          "#8a2f00",
+          "#b83e00",
+          "#e64d00",
+          "#ff5500",
+          "#ff8547",
+          "#ffc7a8"
+        ]
+      },
+      "bg-primary": {
+        "role": "neutral",
+        "displayName": "Shell Grey",
+        "canonical": "#f2f2f2",
+        "darkValue": "#121212",
+        "tonalRamp": [
+          "#121212",
+          "#1c1c1c",
+          "#2e2e2e",
+          "#4a4a4a",
+          "#7a7a7a",
+          "#a8a8a8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "bg-secondary": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "#ffffff",
+        "darkValue": "#1c1c1c",
+        "tonalRamp": [
+          "#1c1c1c",
+          "#2a2a2a",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#bdbdbd",
+          "#e8e8e8",
+          "#ffffff"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1a1a",
+        "darkValue": "#f2f2f2",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#4d4d4d",
+          "#808080",
+          "#b3b3b3",
+          "#e0e0e0",
+          "#ffffff"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5c5c5c",
+        "darkValue": "#a0a0a0",
+        "tonalRamp": [
+          "#1f1f1f",
+          "#333333",
+          "#474747",
+          "#5c5c5c",
+          "#858585",
+          "#a0a0a0",
+          "#c9c9c9",
+          "#ebebeb"
+        ]
+      },
+      "text-disabled": {
+        "role": "neutral",
+        "displayName": "Ghost Ink",
+        "canonical": "#a8a8a8",
+        "darkValue": "#5c5c5c",
+        "tonalRamp": [
+          "#2e2e2e",
+          "#454545",
+          "#5c5c5c",
+          "#7a7a7a",
+          "#a8a8a8",
+          "#c4c4c4",
+          "#dedede",
+          "#f5f5f5"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(0 0 0 / 12%)",
+        "darkValue": "rgb(255 255 255 / 14%)",
+        "note": "Alpha rather than solid so one token works over any surface."
+      },
+      "bg-hover": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "rgb(0 0 0 / 8%)",
+        "darkValue": "rgb(255 255 255 / 10%)",
+        "note": "The only hover treatment in the system."
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger Red",
+        "canonical": "#d33",
+        "tonalRamp": [
+          "#330b0b",
+          "#5c1414",
+          "#8a1e1e",
+          "#b82828",
+          "#dd3333",
+          "#e65c5c",
+          "#f09999",
+          "#fad6d6"
+        ]
+      },
+      "scrim": {
+        "role": "tertiary",
+        "displayName": "Scrim",
+        "canonical": "rgb(0 0 0 / 45%)",
+        "note": "Dims SoundCloud behind a dialog (the Go to URL prompt, the \"not responding\" dialog). Always paired with the Overlay shadow. Settings, a page, takes none."
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "A Settings section's title. The largest text in the entire product."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Setting names — the primary reading size in the panel."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation items, inputs and selects. The dense working tier."
+      },
+      "explanation": {
+        "displayName": "Explanation",
+        "purpose": "What a setting does, under its name in every Settings row and under each search match. 13px at line-height 1.45, at most 70ch, Muted Ink: read, not glanced at."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "When a setting takes effect, status lines and launch notices, the version and links at the foot of the Settings sidebar, and the window title in the chrome strip."
+      },
+      "overline": {
+        "displayName": "Overline",
+        "purpose": "One use only: the NOT IMPLEMENTED YET badge on a pending setting."
+      },
+      "welcome-question": {
+        "displayName": "Welcome Question",
+        "purpose": "The Welcome Exception (approved 2026-11-15): the first-run welcome's question titles only, clamp(36px, 4.2vw, 56px) at 650, line-height 1.08, −0.02em, balanced, at most 22ch. Everything else on the welcome keeps the 15px scale. It does not transfer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 12px 40px rgb(0 0 0 / 35%), 0 2px 8px rgb(0 0 0 / 20%)",
+        "purpose": "The only shadow in the system. A wide ambient layer plus a tight contact layer, used only when a surface floats above the app and takes over input: paired with the scrim on dialogs, alone on the context menu. Settings and the page-status surface stand in for the page and take none."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dialog-enter",
+        "value": "180ms cubic-bezier(0.33, 1, 0.68, 1)",
+        "purpose": "A dialog (the Go to URL prompt, the \"not responding\" dialog): 14px upward fly plus fade, with the scrim fading over the same duration."
+      },
+      {
+        "name": "settings-page",
+        "value": "180ms fade",
+        "purpose": "Settings, a page rather than a dialog, fades in and out as a whole. No fly: nothing floats, so nothing rises."
+      },
+      {
+        "name": "switch-knob",
+        "value": "120ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "The switch's knob slides across its track, so on and off read as a movement, not a flicker. A second small state motion; the track's colour changes at once. Reduced motion removes it."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0ms",
+        "purpose": "Under prefers-reduced-motion: reduce the duration collapses to zero rather than substituting a different animation."
+      },
+      {
+        "name": "hover",
+        "value": "none",
+        "purpose": "Hover states are instant. The wash appears on the frame it is needed; no transition."
+      },
+      {
+        "name": "welcome-step",
+        "value": "180ms cubicOut, 14px",
+        "purpose": "Between the first-run welcome's questions: the new one slides 14px from the side it came from (forward from the right, Back from the left) with a fade. Reduced motion removes it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "window-min",
+        "value": "800px",
+        "purpose": "Minimum window width enforced by BaseWindow; the chrome is not designed below it."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Chrome Button",
+      "kind": "button",
+      "refersTo": "button-chrome",
+      "description": "The signature control. Transparent until hovered, 30x26px, sized for a 32px strip.",
+      "html": "<button class=\"ds-btn-chrome\" title=\"Settings\" aria-label=\"Settings\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3.1\"/><path d=\"M19.1 14.4a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.56 1.03z\"/></svg></button>",
+      "css": ".ds-btn-chrome { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; border: 0; border-radius: var(--bsc-radius, 6px); background: transparent; color: var(--bsc-text-primary, #1a1a1a); cursor: default; } .ds-btn-chrome:hover:not(:disabled) { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-btn-chrome:disabled { color: var(--bsc-text-disabled, #a8a8a8); } .ds-btn-chrome:focus-visible { outline: 2px solid var(--bsc-focus, #f50); outline-offset: -2px; } .ds-btn-chrome svg { width: 15px; height: 15px; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Close Button",
+      "kind": "button",
+      "refersTo": "button-close-hover",
+      "description": "The one saturated moment in the product: hover fills Danger Red with a white glyph.",
+      "html": "<button class=\"ds-btn-close\" title=\"Close\" aria-label=\"Close\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 7l10 10M17 7 7 17\"/></svg></button>",
+      "css": ".ds-btn-close { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; border: 0; border-radius: var(--bsc-radius, 6px); background: transparent; color: var(--bsc-text-primary, #1a1a1a); cursor: default; } .ds-btn-close:hover { background: var(--bsc-danger, #d33); color: #fff; } .ds-btn-close:focus-visible { outline: 2px solid var(--bsc-focus, #f50); outline-offset: -2px; } .ds-btn-close svg { width: 15px; height: 15px; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Settings sidebar item: a 15px line icon beside the section's name. Selection is carried by weight and ink, not by colour. The foot holds only the version, which opens About.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-item ds-nav-item--active\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3v3M12 18v3M3 12h3M18 12h3\"/></svg>General</button><button class=\"ds-nav-item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM4 9h16\"/></svg>Themes</button><button class=\"ds-nav-item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 4v5M15 4v5M7 9h10v4a5 5 0 0 1-10 0zM12 18v2\"/></svg>Plugins</button><div class=\"ds-nav-foot\"><button class=\"ds-version\">BetterSoundCloud&nbsp;<span>0.8.0</span></button></div></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 4px 12px 0; border-right: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); background: var(--bsc-bg-primary, #f2f2f2); } .ds-nav-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: var(--bsc-radius, 6px); background: transparent; color: var(--bsc-text-secondary, #5c5c5c); font: inherit; font-size: 13px; text-align: left; cursor: pointer; } .ds-nav-item svg { flex: 0 0 auto; width: 15px; height: 15px; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-nav-item:hover { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-nav-item--active { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); color: var(--bsc-text-primary, #1a1a1a); font-weight: 600; } .ds-nav-item:focus-visible, .ds-version:focus-visible { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: -2px; } .ds-nav-foot { margin: 12px -12px 0; padding: 10px 12px 12px; border-top: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-version { width: 100%; padding: 6px 10px; border: 0; border-radius: var(--bsc-radius, 6px); background: transparent; color: var(--bsc-text-secondary, #5c5c5c); font: inherit; font-size: 12px; text-align: left; cursor: pointer; } .ds-version span { font-variant-numeric: tabular-nums; } .ds-version:hover { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); color: var(--bsc-text-primary, #1a1a1a); }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input and select. Field White on Shell Grey so the control reads as inset.",
+      "html": "<select class=\"ds-field\"><option>system</option><option>light</option><option>dark</option></select>",
+      "css": ".ds-field { min-width: 140px; padding: 6px 8px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); color: var(--bsc-text-primary, #1a1a1a); font: inherit; font-size: 13px; } .ds-field:focus-visible { outline: 2px solid var(--bsc-focus, #f50); outline-offset: -2px; } .ds-field:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "switch",
+      "description": "Every on/off setting. Squared, not a pill: a 34×20 track at 6px, a 12px knob at 3px (the track's radius less the 3px between, so concentric). Off: outlined in Muted Ink, Muted Ink knob. On: the accent, a white knob. The knob slides 120ms.",
+      "html": "<input class=\"ds-switch\" type=\"checkbox\" role=\"switch\" checked aria-label=\"Hardware acceleration\" /> <input class=\"ds-switch\" type=\"checkbox\" role=\"switch\" aria-label=\"Minimize to tray on close\" />",
+      "css": ".ds-switch { position: relative; width: 34px; height: 20px; margin: 0; border: 1px solid var(--bsc-text-secondary, #5c5c5c); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); appearance: none; cursor: pointer; } .ds-switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 3px; background: var(--bsc-text-secondary, #5c5c5c); transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-switch:checked { border-color: var(--bsc-accent, #e64d00); background: var(--bsc-accent, #e64d00); } .ds-switch:checked::before { background: #fff; transform: translateX(14px); } .ds-switch:disabled { opacity: 0.5; cursor: not-allowed; } .ds-switch:focus-visible { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-switch::before { transition: none; } }"
+    },
+    {
+      "name": "Pending Setting Row",
+      "kind": "custom",
+      "refersTo": "field",
+      "description": "Signature component. A capability whose feature does not exist yet renders complete but disabled, with an explicit badge; its switch is drawn off whatever its default, and never marked changed. The product's voice made visual.",
+      "html": "<div class=\"ds-row ds-row--pending\"><div class=\"ds-row-label\"><label class=\"ds-label\">Remember the volume</label><p class=\"ds-help\">Starts SoundCloud at the volume you last left it at.</p><p class=\"ds-pending\">Not implemented yet</p></div><div class=\"ds-row-control\"><input class=\"ds-switch\" type=\"checkbox\" role=\"switch\" disabled aria-label=\"Pending\" /></div></div>",
+      "css": ".ds-row { display: flex; align-items: flex-start; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-row-label { flex: 1; min-width: 0; } .ds-label { font-size: 14px; line-height: 1.4; color: var(--bsc-text-primary, #1a1a1a); } .ds-row--pending .ds-label { color: var(--bsc-text-disabled, #a8a8a8); } .ds-help { max-width: 70ch; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--bsc-text-secondary, #5c5c5c); } .ds-pending { margin: 6px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--bsc-text-disabled, #a8a8a8); } .ds-row-control { flex: 0 0 auto; padding-top: 1px; } .ds-row--pending .ds-switch { position: relative; width: 34px; height: 20px; margin: 0; border: 1px solid var(--bsc-text-secondary, #5c5c5c); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); appearance: none; opacity: 0.5; cursor: not-allowed; } .ds-row--pending .ds-switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 3px; background: var(--bsc-text-secondary, #5c5c5c); }"
+    },
+    {
+      "name": "Chrome Strip",
+      "kind": "nav",
+      "refersTo": "button-chrome",
+      "description": "The entire permanent UI of the product: a 32px drag region with navigation left, elided title centre, window controls right.",
+      "html": "<header class=\"ds-chrome\"><div class=\"ds-chrome-group\"><button class=\"ds-btn-chrome\" disabled aria-label=\"Back\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5 8 12l7 7\"/></svg></button><button class=\"ds-btn-chrome\" aria-label=\"Forward\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\"/></svg></button></div><div class=\"ds-chrome-title\">BetterSoundCloud</div><div class=\"ds-chrome-group\"><button class=\"ds-btn-chrome\" aria-label=\"Minimize\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 12h12\"/></svg></button><button class=\"ds-btn-close\" aria-label=\"Close\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 7l10 10M17 7 7 17\"/></svg></button></div></header>",
+      "css": ".ds-chrome { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 2px 0 6px; background: var(--bsc-header-bg, #f2f2f2); border-bottom: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); user-select: none; } .ds-chrome-group { display: flex; align-items: center; gap: 2px; } .ds-chrome-title { flex: 1; text-align: center; font-size: 12px; font-weight: 500; color: var(--bsc-text-secondary, #5c5c5c); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .ds-btn-chrome { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--bsc-text-primary, #1a1a1a); cursor: default; } .ds-btn-chrome:hover:not(:disabled) { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-btn-chrome:disabled { color: var(--bsc-text-disabled, #a8a8a8); } .ds-btn-close { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--bsc-text-primary, #1a1a1a); cursor: default; } .ds-btn-close:hover { background: var(--bsc-danger, #d33); color: #fff; } .ds-chrome svg { width: 15px; height: 15px; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Overlay Card",
+      "kind": "card",
+      "description": "A dialog: the Go to URL prompt, the \"not responding\" dialog. Scrim plus two-layer shadow arrive together as one modality signal. Settings is not one: it is a flat page.",
+      "html": "<div class=\"ds-overlay\"><div class=\"ds-card\"><label class=\"ds-card-label\">Go to</label><div class=\"ds-card-body\">Flat at rest. Depth means modality.</div></div></div>",
+      "css": ".ds-overlay { position: relative; display: grid; place-items: center; min-height: 220px; padding: 24px; background: var(--bsc-scrim, rgb(0 0 0 / 45%)); } .ds-card { width: min(460px, 100%); padding: 16px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: 10px; background: var(--bsc-bg-primary, #f2f2f2); box-shadow: 0 12px 40px rgb(0 0 0 / 35%), 0 2px 8px rgb(0 0 0 / 20%); } .ds-card-label { display: block; font-size: 14px; color: var(--bsc-text-primary, #1a1a1a); } .ds-card-body { margin-top: 8px; font-size: 12px; line-height: 1.4; color: var(--bsc-text-secondary, #5c5c5c); }"
+    },
+    {
+      "name": "Settings Search Field",
+      "kind": "input",
+      "refersTo": "settings-search",
+      "description": "The search at the top of the Settings sidebar: a Field 30px tall with a stroked magnifier, the accent caret, and a key chip while empty and unfocused.",
+      "html": "<div class=\"ds-find\" role=\"search\"><svg class=\"ds-find-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m15.5 15.5 4.5 4.5\"/></svg><input type=\"search\" placeholder=\"Search settings\" aria-label=\"Search settings\" /><kbd class=\"ds-find-key\">Ctrl+F</kbd></div>",
+      "css": ".ds-find { position: relative; display: flex; align-items: center; width: 220px; height: 56px; padding: 0 12px; background: var(--bsc-bg-primary, #f2f2f2); } .ds-find input { width: 100%; height: 30px; padding: 0 30px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); color: var(--bsc-text-primary, #1a1a1a); font: inherit; font-size: 13px; caret-color: var(--bsc-accent, #f50); } .ds-find input::-webkit-search-cancel-button { appearance: none; } .ds-find input::placeholder { color: var(--bsc-text-secondary, #5c5c5c); } .ds-find input:focus-visible { outline: 2px solid var(--bsc-focus, #f50); outline-offset: -2px; } .ds-find-icon { position: absolute; left: 21px; color: var(--bsc-text-secondary, #5c5c5c); pointer-events: none; width: 15px; height: 15px; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-find-key { position: absolute; right: 18px; padding: 0 5px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); color: var(--bsc-text-secondary, #5c5c5c); font: inherit; font-size: 12px; line-height: 1.4; pointer-events: none; } .ds-find:focus-within .ds-find-key { display: none; }"
+    },
+    {
+      "name": "Settings Search Match",
+      "kind": "custom",
+      "refersTo": "settings-page",
+      "description": "Matches grouped by section under the theme list's group heading; each a whole row to press, the matched words in 600 Ink, never the accent.",
+      "html": "<div class=\"ds-results\"><p class=\"ds-count\">1 match</p><h2 class=\"ds-group\">General</h2><button class=\"ds-hit\"><span class=\"ds-hit-name\">Minimize to <strong>tray</strong> on close</span><span class=\"ds-hit-text\">Closing the window keeps the music playing. Click the <strong>tray</strong> icon, or open BetterSoundCloud again, to bring it back.</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m10 7 5 5-5 5\"/></svg></button></div>",
+      "css": ".ds-results { max-width: 720px; padding: 0 24px; background: var(--bsc-bg-primary, #f2f2f2); color: var(--bsc-text-primary, #1a1a1a); } .ds-count { margin: 0 0 4px; font-size: 12px; color: var(--bsc-text-secondary, #5c5c5c); font-variant-numeric: tabular-nums; } .ds-group { margin: 12px 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); font-size: 13px; font-weight: 600; color: var(--bsc-text-secondary, #5c5c5c); } .ds-hit { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; width: calc(100% + 24px); margin: 0 -12px; padding: 10px 12px; border: 0; border-radius: var(--bsc-radius, 6px); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ds-hit:hover { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-hit:focus-visible { outline: 2px solid var(--bsc-focus, #f50); outline-offset: -2px; } .ds-hit + .ds-hit::before { content: \"\"; position: absolute; top: 0; right: 12px; left: 12px; border-top: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-hit-name { font-size: 14px; line-height: 1.4; } .ds-hit-text { grid-column: 1; max-width: 70ch; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--bsc-text-secondary, #5c5c5c); } .ds-hit strong { font-weight: 600; color: var(--bsc-text-primary, #1a1a1a); } .ds-hit svg { grid-column: 2; grid-row: 1 / span 2; color: var(--bsc-text-secondary, #5c5c5c); width: 15px; height: 15px; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Slider",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "One slider for every view (tokens.css): a 4px square-ended rule, the accent up to the value, and a 12px knob with the switch's 3px corners, ringed in Shell Grey. Its value in tabular Muted Ink beside it.",
+      "html": "<div class=\"ds-slider\"><input type=\"range\" min=\"0\" max=\"100\" value=\"40\" style=\"--bsc-range-fill: 40%\" aria-label=\"Strength\" /><output>40%</output></div>",
+      "css": ".ds-slider { display: flex; align-items: center; gap: 12px; background: var(--bsc-bg-primary, #f2f2f2); padding: 8px; } .ds-slider input { width: 180px; height: 16px; margin: 0; background: transparent; appearance: none; cursor: pointer; } .ds-slider input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--bsc-accent, #e64d00) var(--bsc-range-fill, 0%), var(--bsc-text-disabled, #a8a8a8) var(--bsc-range-fill, 0%)); } .ds-slider input::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4px; border-radius: 3px; background: var(--bsc-accent, #e64d00); box-shadow: 0 0 0 2px var(--bsc-bg-primary, #f2f2f2); appearance: none; } .ds-slider input:focus-visible { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 2px; } .ds-slider output { width: 48px; font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; color: var(--bsc-text-secondary, #5c5c5c); }"
+    },
+    {
+      "name": "Changed Setting Row",
+      "kind": "custom",
+      "refersTo": "settings-page",
+      "description": "A setting changed from its default: a 2px accent bar in the gutter beside the row's text (VS Code's mark, the maintainer's choice; state, so the accent) and a quiet Reset beside the name.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-row-label\"><div class=\"ds-row-name\"><label>Hardware acceleration</label><button class=\"ds-reset\">Reset</button></div><p class=\"ds-row-help\">Uses the graphics card to draw the window.</p><p class=\"ds-row-note\">Applies after a restart.</p><button class=\"ds-apply\">Restart now</button></div><input class=\"ds-switch\" type=\"checkbox\" role=\"switch\" aria-label=\"Hardware acceleration\" /></div>",
+      "css": ".ds-row { display: flex; align-items: flex-start; gap: 24px; max-width: 520px; padding: 14px 0 14px 18px; background: var(--bsc-bg-primary, #f2f2f2); color: var(--bsc-text-primary, #1a1a1a); } .ds-row-label { position: relative; flex: 1; } .ds-row-label::before { content: ''; position: absolute; top: 2px; bottom: 2px; left: -14px; width: 2px; background: var(--bsc-accent, #e64d00); } .ds-row-name { display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.4; } .ds-reset { padding: 0 2px; border: 0; border-radius: var(--bsc-radius, 6px); background: transparent; color: var(--bsc-text-secondary, #5c5c5c); font: inherit; font-size: 12px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent); text-underline-offset: 2px; cursor: pointer; } .ds-reset:hover { color: var(--bsc-text-primary, #1a1a1a); text-decoration-color: currentcolor; } .ds-row-help { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--bsc-text-secondary, #5c5c5c); } .ds-row-note { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--bsc-text-secondary, #5c5c5c); } .ds-apply { margin-top: 8px; padding: 4px 12px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); color: var(--bsc-text-primary, #1a1a1a); font: inherit; font-size: 13px; cursor: pointer; } .ds-apply:hover { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-reset:focus-visible, .ds-apply:focus-visible { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: -2px; } .ds-row .ds-switch { width: 34px; height: 20px; border: 1px solid var(--bsc-text-secondary, #5c5c5c); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); appearance: none; }"
+    },
+    {
+      "name": "Shortcut Row",
+      "kind": "custom",
+      "refersTo": "settings-page",
+      "description": "A shortcut in Settings → Shortcuts: an ordinary settings row of kind keys. Each combination is a transparent button of 12px key chips (Field White, Hairline, 6px) with the Hover Wash and an inset ring; up to two, with \"or\" between; \"+\" in a trailing 26px column held empty when not offered; \"Set a key\" when there is none. Pressing one records in a 140px field-like box. \"Also in other apps\" is a Switch at the Label tier; status lines follow in the status-line form.",
+      "html": "<div class=\"ds-krow\"><div class=\"ds-krow-label\"><span class=\"ds-krow-name\">Next track</span><p class=\"ds-krow-help\">Skips to the next track, as SoundCloud’s own button does.</p><div class=\"ds-krow-anywhere\"><input class=\"ds-switch\" type=\"checkbox\" role=\"switch\" checked id=\"ds-anywhere\" /><label for=\"ds-anywhere\"><span class=\"ds-vh\">Next track: </span>Also in other apps</label></div><p class=\"ds-krow-note\"><span class=\"ds-krow-state\">Ctrl+Alt+→ is taken.</span> Another app has it, so it works only while BetterSoundCloud is in front.</p></div><div class=\"ds-keys\"><button class=\"ds-combo\" aria-label=\"Next track: Ctrl+Alt+→. Press to change\"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>→</kbd></button><span class=\"ds-or\" aria-hidden=\"true\">or</span><button class=\"ds-listening\" aria-label=\"Press the new keys for Next track\"><kbd>Ctrl</kbd><span>…</span></button><span class=\"ds-add-slot\" aria-hidden=\"true\"></span></div></div>",
+      "css": ".ds-krow { display: flex; align-items: flex-start; gap: 24px; max-width: 720px; padding: 14px 0; background: var(--bsc-bg-primary, #f2f2f2); color: var(--bsc-text-primary, #1a1a1a); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-krow-label { flex: 1; min-width: 0; } .ds-krow-name { font-size: 14px; line-height: 1.4; } .ds-krow-help { max-width: 70ch; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--bsc-text-secondary, #5c5c5c); } .ds-krow-anywhere { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .ds-krow-anywhere label { font-size: 13px; color: var(--bsc-text-secondary, #5c5c5c); } .ds-krow-anywhere .ds-switch { width: 34px; height: 20px; margin: 0; border: 1px solid var(--bsc-accent, #e64d00); border-radius: var(--bsc-radius, 6px); background: var(--bsc-accent, #e64d00); appearance: none; } .ds-krow-note { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--bsc-text-secondary, #5c5c5c); } .ds-krow-state { font-weight: 600; color: var(--bsc-text-primary, #1a1a1a); } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ds-keys { display: flex; align-items: center; justify-content: flex-end; gap: 6px; } .ds-keys kbd { display: inline-block; min-width: 26px; padding: 2px 6px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); color: var(--bsc-text-primary, #1a1a1a); font: inherit; font-size: 12px; line-height: 1.4; text-align: center; } .ds-combo { display: inline-flex; gap: 4px; padding: 3px; border: 0; border-radius: var(--bsc-radius, 6px); background: transparent; font: inherit; cursor: default; } .ds-combo:hover { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-listening { display: inline-flex; align-items: center; gap: 4px; min-width: 140px; min-height: 30px; padding: 2px 8px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); color: var(--bsc-text-secondary, #5c5c5c); font: inherit; font-size: 13px; cursor: default; outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: -2px; } .ds-or { font-size: 12px; color: var(--bsc-text-secondary, #5c5c5c); } .ds-add-slot { width: 26px; flex: none; } .ds-combo:focus-visible { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: -2px; }"
+    },
+    {
+      "name": "Picture Tile",
+      "kind": "chip",
+      "refersTo": "picture-tile",
+      "description": "A choice about looks, as a picture: a 2px ring with 3px of air at the control radius, Hairline on hover, the accent when chosen, the focus ring 3px outside. The name beneath, Ink at 600 when chosen.",
+      "html": "<div class=\"ds-tiles\" role=\"radiogroup\" aria-label=\"Light or dark\"><label class=\"ds-tile ds-tile--chosen\"><input type=\"radio\" name=\"ds-mode\" checked /><span class=\"ds-tile-picture\"><span class=\"ds-tile-art ds-light\"></span></span><span class=\"ds-tile-name\">Light</span></label><label class=\"ds-tile\"><input type=\"radio\" name=\"ds-mode\" /><span class=\"ds-tile-picture\"><span class=\"ds-tile-art ds-dark\"></span></span><span class=\"ds-tile-name\">Dark</span></label></div>",
+      "css": ".ds-tiles { display: flex; gap: 16px; padding: 8px; background: var(--bsc-bg-primary, #f2f2f2); } .ds-tile { position: relative; display: flex; flex-direction: column; gap: 6px; cursor: pointer; } .ds-tile input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-tile-picture { display: block; padding: 3px; border: 2px solid transparent; border-radius: var(--bsc-radius, 6px); } .ds-tile:hover .ds-tile-picture { border-color: var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-tile--chosen .ds-tile-picture { border-color: var(--bsc-accent, #e64d00); } .ds-tile:has(input:focus-visible) .ds-tile-picture { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 3px; } .ds-tile-art { display: block; width: 120px; height: 76px; border-radius: 3px; } .ds-light { background: linear-gradient(#ffffff 0 12%, #f2f2f2 12%); outline: 1px solid rgb(0 0 0 / 12%); } .ds-dark { background: linear-gradient(#1c1c1c 0 12%, #121212 12%); } .ds-tile-name { padding-left: 5px; font-size: 13px; color: var(--bsc-text-secondary, #5c5c5c); } .ds-tile--chosen .ds-tile-name { color: var(--bsc-text-primary, #1a1a1a); font-weight: 600; }"
+    },
+    {
+      "name": "Theme Card",
+      "kind": "card",
+      "refersTo": "theme-card",
+      "description": "The theme gallery's card: a square-cornered 16:9 picture of the whole window wearing the theme in the tile frame, the name, a Caption meta line and the whole description. No picture yet: the theme's colours in bands with a chip.",
+      "html": "<div class=\"ds-gallery\" role=\"radiogroup\" aria-label=\"Theme\"><label class=\"ds-card ds-card--chosen\"><input type=\"radio\" name=\"ds-theme\" checked /><span class=\"ds-card-picture\"><span class=\"ds-bands\"><span style=\"background:#1b1b2f\"></span><span style=\"background:#e43f5a\"></span><span style=\"background:#f2f2f2\"></span><span class=\"ds-band-note\">No picture yet</span></span></span><span class=\"ds-card-name\">Nocturnal</span><span class=\"ds-card-meta\">Built in · 2.0.0</span><span class=\"ds-card-text\">A deep night palette for the whole page.</span></label></div>",
+      "css": ".ds-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px 14px; max-width: 520px; padding: 10px; background: var(--bsc-bg-primary, #f2f2f2); color: var(--bsc-text-primary, #1a1a1a); } .ds-card { position: relative; display: flex; flex-direction: column; gap: 2px; cursor: pointer; } .ds-card input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-card-picture { display: block; margin-bottom: 6px; padding: 3px; border: 2px solid transparent; border-radius: var(--bsc-radius, 6px); } .ds-card:hover .ds-card-picture { border-color: var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-card--chosen .ds-card-picture { border-color: var(--bsc-accent, #e64d00); } .ds-card:has(input:focus-visible) .ds-card-picture { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 4px; } .ds-bands { position: relative; display: flex; aspect-ratio: 16 / 9; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); overflow: hidden; } .ds-bands span { flex: 1; } .ds-bands .ds-band-note { position: absolute; bottom: 6px; left: 6px; flex: none; padding: 2px 6px; border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); font-size: 12px; color: var(--bsc-text-secondary, #5c5c5c); } .ds-card-name { padding: 0 5px; font-size: 14px; } .ds-card--chosen .ds-card-name { font-weight: 600; } .ds-card-meta { padding: 0 5px; font-size: 12px; line-height: 1.4; color: var(--bsc-text-secondary, #5c5c5c); } .ds-card-text { margin-top: 2px; padding: 0 5px; font-size: 13px; line-height: 1.45; color: var(--bsc-text-secondary, #5c5c5c); }"
+    },
+    {
+      "name": "Discord Card Preview",
+      "kind": "card",
+      "refersTo": "discord-card",
+      "description": "What friends see on Discord, built by the function that sends it, drawn in our colours: Field White, Hairline, 6px. Nothing on it can be pressed. Its caption beneath.",
+      "html": "<div class=\"ds-discord\"><div class=\"ds-discord-card\"><p class=\"ds-discord-kind\">Listening to Howl</p><div class=\"ds-discord-body\"><span class=\"ds-discord-art\"></span><div class=\"ds-discord-words\"><p class=\"ds-discord-title\">Birahe</p><p class=\"ds-discord-state\">by Ali Sorena</p><div class=\"ds-discord-progress\"><span>1:05</span><span class=\"ds-discord-rule\"><span style=\"width:30%\"></span></span><span>3:33</span></div></div></div><span class=\"ds-discord-button\">Listen on SoundCloud</span></div><p class=\"ds-discord-caption\">What your friends see on your Discord profile, right now.</p></div>",
+      "css": ".ds-discord { padding: 14px; background: var(--bsc-bg-primary, #f2f2f2); color: var(--bsc-text-primary, #1a1a1a); } .ds-discord p { margin: 0; } .ds-discord-card { width: min(100%, 340px); padding: 12px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-secondary, #fff); } .ds-discord-kind { font-size: 12px; font-weight: 600; color: var(--bsc-text-secondary, #5c5c5c); } .ds-discord-body { display: flex; gap: 12px; margin-top: 10px; } .ds-discord-art { flex: 0 0 auto; width: 64px; height: 64px; border-radius: var(--bsc-radius, 6px); background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-discord-words { flex: 1; min-width: 0; } .ds-discord-title { font-size: 14px; font-weight: 600; } .ds-discord-state { margin-top: 2px; font-size: 13px; color: var(--bsc-text-secondary, #5c5c5c); } .ds-discord-progress { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--bsc-text-secondary, #5c5c5c); } .ds-discord-rule { position: relative; flex: 1; height: 2px; background: var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-discord-rule span { position: absolute; inset: 0 auto 0 0; background: var(--bsc-text-primary, #1a1a1a); } .ds-discord-button { display: block; margin-top: 8px; padding: 5px 0; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); font-size: 13px; text-align: center; } .ds-discord-caption { margin-top: 8px !important; font-size: 12px; color: var(--bsc-text-secondary, #5c5c5c); }"
+    },
+    {
+      "name": "Continue Button",
+      "kind": "button",
+      "refersTo": "button-continue",
+      "description": "The one filled button in the system, used only for the first-run welcome's way forward: Ink fill, Shell Grey text at 600, an Enter key chip. Emphasis from the neutrals, never the accent.",
+      "html": "<button class=\"ds-btn-continue\" type=\"button\">Continue <kbd class=\"ds-kbd\">Enter</kbd></button>",
+      "css": ".ds-btn-continue { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px; border: 1px solid var(--bsc-text-primary, #1a1a1a); border-radius: var(--bsc-radius, 6px); background: var(--bsc-text-primary, #1a1a1a); color: var(--bsc-bg-primary, #f2f2f2); font: 600 14px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; cursor: default; } .ds-btn-continue:hover { background: color-mix(in srgb, var(--bsc-text-primary, #1a1a1a) 86%, var(--bsc-bg-primary, #f2f2f2)); } .ds-btn-continue:focus-visible { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 2px; } .ds-btn-continue:disabled { opacity: 0.6; } .ds-kbd { padding: 0 6px; border: 1px solid color-mix(in srgb, var(--bsc-bg-primary, #f2f2f2) 45%, transparent); border-radius: var(--bsc-radius, 6px); font: 400 12px/18px inherit; }"
+    },
+    {
+      "name": "Welcome Answer Tile",
+      "kind": "chip",
+      "refersTo": "welcome-tile",
+      "description": "A picture answer on the first-run welcome: the tile frame of Theme pictures round a 16:10 square print, the name at 15px in Ink (600 when chosen), the detail at 13px Muted Ink.",
+      "html": "<div class=\"ds-answers\" role=\"radiogroup\" aria-label=\"Block ads?\"><label class=\"ds-answer ds-answer--chosen\"><input type=\"radio\" name=\"ds-ads\" checked /><span class=\"ds-answer-ring\"><span class=\"ds-answer-print\"></span></span><span class=\"ds-answer-name\">Audio ads and the page’s ads</span><span class=\"ds-answer-detail\">Also hides display ads and trackers on SoundCloud’s page.</span></label><label class=\"ds-answer\"><input type=\"radio\" name=\"ds-ads\" /><span class=\"ds-answer-ring\"><span class=\"ds-answer-print\"></span></span><span class=\"ds-answer-name\">Neither</span><span class=\"ds-answer-detail\">SoundCloud plays its ads, as it does in a browser.</span></label></div>",
+      "css": ".ds-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 20px 16px; padding: 12px; background: var(--bsc-bg-primary, #f2f2f2); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-answer { position: relative; display: flex; flex-direction: column; cursor: default; } .ds-answer input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-answer-ring { display: block; padding: 3px; border: 2px solid transparent; border-radius: var(--bsc-radius, 6px); } .ds-answer:hover .ds-answer-ring { border-color: var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-answer--chosen .ds-answer-ring { border-color: var(--bsc-accent, #e64d00); } .ds-answer:has(input:focus-visible) .ds-answer-ring { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 3px; } .ds-answer-print { display: block; aspect-ratio: 16 / 10; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); background: var(--bsc-bg-secondary, #ffffff); } .ds-answer-name { margin-top: 10px; padding: 0 5px; font-size: 15px; line-height: 1.35; color: var(--bsc-text-primary, #1a1a1a); } .ds-answer--chosen .ds-answer-name { font-weight: 600; } .ds-answer-detail { margin-top: 2px; padding: 0 5px; font-size: 13px; line-height: 1.45; color: var(--bsc-text-secondary, #5c5c5c); }"
+    },
+    {
+      "name": "Welcome Word Tile",
+      "kind": "chip",
+      "refersTo": "welcome-tile-words",
+      "description": "An answer with no honest picture (updates, sign-in): its words on a Field White panel with a 3px radius, concentric in the 6px tile frame, every panel in a row as tall as the tallest.",
+      "html": "<div class=\"ds-words\" role=\"radiogroup\" aria-label=\"Update automatically?\"><label class=\"ds-word ds-word--chosen\"><input type=\"radio\" name=\"ds-upd\" checked /><span class=\"ds-word-ring\"><span class=\"ds-word-panel\"><span class=\"ds-word-name\">Keep me up to date</span><span class=\"ds-word-detail\">Checked twice a day; one notification when one is ready.</span></span></span></label><label class=\"ds-word\"><input type=\"radio\" name=\"ds-upd\" /><span class=\"ds-word-ring\"><span class=\"ds-word-panel\"><span class=\"ds-word-name\">I’ll check myself</span><span class=\"ds-word-detail\">Nothing is checked until you ask, in Settings → About.</span></span></span></label></div>",
+      "css": ".ds-words { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); gap: 20px 16px; padding: 12px; background: var(--bsc-bg-primary, #f2f2f2); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-word { position: relative; display: flex; flex-direction: column; cursor: default; } .ds-word input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-word-ring { flex: 1; display: block; padding: 3px; border: 2px solid transparent; border-radius: var(--bsc-radius, 6px); } .ds-word:hover .ds-word-ring { border-color: var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-word--chosen .ds-word-ring { border-color: var(--bsc-accent, #e64d00); } .ds-word:has(input:focus-visible) .ds-word-ring { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 3px; } .ds-word-panel { display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; height: 100%; min-height: 88px; padding: 14px 16px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: 3px; background: var(--bsc-bg-secondary, #ffffff); } .ds-word-name { font-size: 15px; line-height: 1.35; color: var(--bsc-text-primary, #1a1a1a); } .ds-word--chosen .ds-word-name { font-weight: 600; } .ds-word-detail { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--bsc-text-secondary, #5c5c5c); }"
+    },
+    {
+      "name": "Welcome Foot",
+      "kind": "nav",
+      "refersTo": "welcome-progress-segment",
+      "description": "The welcome's foot: Back, Continue, then the progress (2px square-ended segments and \"n of N\") and Skip setup as a quiet underlined text button.",
+      "html": "<footer class=\"ds-foot\"><button class=\"ds-foot-back\" type=\"button\">Back</button><button class=\"ds-foot-go\" type=\"button\">Continue</button><div class=\"ds-progress\"><span class=\"ds-segments\" aria-hidden=\"true\"><span class=\"ds-seg ds-seg--done\"></span><span class=\"ds-seg ds-seg--done\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span></span><span>2 of 4</span></div><button class=\"ds-skip\" type=\"button\">Skip setup</button></footer>",
+      "css": ".ds-foot { display: flex; align-items: center; gap: 12px; padding: 14px 24px 18px; border-top: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); background: var(--bsc-bg-primary, #f2f2f2); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-foot-back { height: 34px; padding: 0 16px; border: 1px solid var(--bsc-border, rgb(0 0 0 / 12%)); border-radius: var(--bsc-radius, 6px); background: transparent; color: var(--bsc-text-primary, #1a1a1a); font: inherit; font-size: 14px; cursor: default; } .ds-foot-back:hover { background: var(--bsc-bg-hover, rgb(0 0 0 / 8%)); } .ds-foot-go { height: 34px; padding: 0 16px; border: 1px solid var(--bsc-text-primary, #1a1a1a); border-radius: var(--bsc-radius, 6px); background: var(--bsc-text-primary, #1a1a1a); color: var(--bsc-bg-primary, #f2f2f2); font: inherit; font-size: 14px; font-weight: 600; cursor: default; } .ds-progress { display: flex; align-items: center; gap: 12px; margin-left: auto; font-size: 12px; color: var(--bsc-text-secondary, #5c5c5c); font-variant-numeric: tabular-nums; } .ds-segments { display: flex; gap: 4px; } .ds-seg { width: 16px; height: 2px; background: var(--bsc-border, rgb(0 0 0 / 12%)); } .ds-seg--done { background: var(--bsc-text-primary, #1a1a1a); } .ds-skip { margin-left: 24px; padding: 4px 2px; border: 0; background: none; color: var(--bsc-text-secondary, #5c5c5c); font: inherit; font-size: 13px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent); text-underline-offset: 2px; cursor: default; } .ds-skip:hover { color: var(--bsc-text-primary, #1a1a1a); text-decoration-color: currentcolor; } .ds-foot button:focus-visible { outline: 2px solid var(--bsc-focus, #e64d00); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Frame",
+    "overview": "BetterSoundCloud is a frame around someone else's picture. SoundCloud's own web app renders every piece of music UI — the player, the waveforms, the artwork, the navigation — inside a content view that this design system deliberately never touches. What we own is a 32px strip along the top, a settings page that stands in for SoundCloud's below it, and future overlays. That is the entire canvas, and the frame's job is to hold the picture without competing with it.\n\nThis produces a system that is almost aggressively restrained. There is no display type, no hero, no imagery, no gradient, and no decorative colour anywhere. Controls are transparent until you hover them. The largest text in the product is 15px, outside two named exceptions for content read at a distance: lyric lines, and the full-screen showcase. The accent appears only where something is focused, selected, on, or changed from its default, and in a slider's fill up to its value. A user should be able to look at this app all day and never notice the chrome — and then find every control exactly where they left it the moment they reach for one.\n\nThe restraint is architectural before it is aesthetic. Our chrome lives outside SoundCloud's document precisely so their releases cannot break it, and that same separation is why the frame must not imitate their surface language: two competing music UIs stacked in one window would read as a skin, not a client. Depth follows the same logic — surfaces are flat and separated by hairline borders, and a shadow appears only when something floats above the app and takes over input.\n\n- One 32px chrome strip; nothing else is permanently on screen - Flat at rest — borders separate, shadows signal modality - Two radii, two shadows, one type family, one accent - Controls invisible until hovered; icons are 15px stroked outlines - Every colour defined twice, light and dark, and never hard-coded outside the token file - Honesty rendered visually: unbuilt features appear disabled and labelled, never functional-looking",
+    "keyCharacteristics": [
+      "One 32px chrome strip; nothing else is permanently on screen",
+      "Flat at rest — borders separate, shadows signal modality",
+      "Two radii, two shadows, one type family, one accent",
+      "Controls invisible until hovered; icons are 15px stroked outlines",
+      "Every colour defined twice, light and dark, and never hard-coded outside the token file",
+      "Honesty rendered visually: unbuilt features appear disabled and labelled, never functional-looking"
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Accent Rule",
+        "body": "The accent is SoundCloud's, not ours. It marks state — focused, selected, on — and never decorates. If orange appears somewhere that is not a state, remove it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Mode Rule",
+        "body": "Every colour exists twice and is consumed only through a --bsc-* custom property. A literal hex outside tokens.css is a bug: it will be correct in one mode and wrong in the other. The sanctioned exceptions are #fff on the danger hover and on the knob of a switch that is on (white on the accent, like the close button's glyph on its red), which must stay white in both modes; and the pictures of a mode on the Light or dark tiles, which draw that mode's own values from tokens.css whatever the panel is in (Theme pictures). Since 2026-11-15, one more of the same kind: the welcome's drawing of Glass, drawn in Glass's own dark tint and the dark palette's inks whatever the panel is in, because Glass is always dark (Theme pictures, \"The welcome's line drawings\").",
+        "section": "colors"
+      },
+      {
+        "name": "The 15px Ceiling Rule",
+        "body": "Nothing in BetterSoundCloud's own UI is larger than 15px. The frame has no headlines because the frame has nothing to announce. If a surface seems to need display type, it probably belongs to SoundCloud's view, not ours. It has three named exceptions, each bound to one surface — the Lyrics, Showcase and Welcome Exceptions — and none transfers.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Sentences Rule",
+        "body": "A setting's explanation is one or two short sentences, never a paragraph. When it takes effect is not part of it: that is the row's own Caption note. (The maintainer's, 2026-11-14.)",
+        "section": "typography"
+      },
+      {
+        "name": "The System Stack Rule",
+        "body": "No webfonts, ever. The chrome inherits the OS UI font so it belongs to the window; the CSP on every renderer blocks remote font loads regardless.",
+        "section": "typography"
+      },
+      {
+        "name": "The 32px Rule",
+        "body": "The chrome is 32px and never grows. Every new affordance either fits in that strip, moves into settings, or becomes an overlay. Growing the frame steals from the picture.",
+        "section": "layout"
+      },
+      {
+        "name": "The Modality Rule",
+        "body": "Shadow is not decoration and not hierarchy — it means \"this has taken over input\". A surface that does not block interaction does not get a shadow. If you reach for elevation to make something look important, use a border and a tonal step instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Transient Rule",
+        "body": "The scrim marks a dialog, something the user has to finish or cancel. A popup that any click closes — a menu — floats without one. If a surface needs a scrim to be understood, it is a dialog and should behave like one.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Radii Rule",
+        "body": "6px for anything you interact with, 10px for anything that floats. A third radius is a new concept — justify it or drop it.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Same Window Rule",
+        "body": "Every layout drawing is the same window, as all the layout settings have it right now, so the drawings never disagree and changing one setting changes them all. A drawing shows the state, never a picture of the setting on its own.",
+        "section": "components"
+      },
+      {
+        "name": "The Empty Outline Rule",
+        "body": "A dashed outline means one thing in every drawing: nothing is there — a blocked ad, no Discord card, no scrobbles, a closed window. Never use it for \"optional\", \"coming soon\" or emphasis.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do consume colour through --bsc-* custom properties, so every surface works in both modes.",
+      "Do keep the accent to state only — focus rings and selection. Its rarity is what makes it legible.",
+      "Do separate surfaces with 1px Hairline borders and the single tonal step, not with shadow.",
+      "Do pair the scrim and the Overlay shadow whenever something takes over input, and use neither otherwise.",
+      "Do give every new control a visible focus state (2px --bsc-focus outline, outline-offset: -2px) and full keyboard operability — the product targets WCAG 2.2 AA for its own chrome, and a new view takes part in F6 by itself.",
+      "Do render an unbuilt capability as a disabled control with the NOT IMPLEMENTED YET badge rather than hiding it or letting it appear functional.",
+      "Do expose stable data-bsc-* attributes on themable regions, and treat tokens.css plus those attributes as the versioned public API for user themes."
+    ],
+    "donts": [
+      "Don't target Svelte's generated hash classes (.s-050uw8y64xWw) from a theme. They change every build. That is what the data-bsc-* attributes exist for.",
+      "Don't build a generic Electron dashboard — Material-style cards, elevation for its own sake, an icon rail, dense chrome competing with the content it wraps. Confirmed anti-reference.",
+      "Don't adopt consumer music-app surface language — gradient heroes, artwork bleeding into blurred backgrounds, oversized transport controls. SoundCloud already renders all of that one layer below; duplicating it makes the client a skin. Confirmed anti-reference. The one exception is the user's to turn on: the Visualizer plugin, flat and in the showcase's own ink (above).",
+      "Don't use glassmorphism, backdrop blur, glow, or saturated gradients. They read as a theme rather than a tool and destroy legibility in a 32px strip. Confirmed anti-reference. One exception, the user's to choose: the Glass setting (Windows 11, off by default, kept by the maintainer 2026-11-11), which puts the whole window on a dark live blur, like a theme does. Our chrome on it stays flat: a plain dark fill on the bars, no blur or glow of its own, and dark ink whatever the Appearance.",
+      "Don't introduce a webfont. The CSP blocks remote loads, and the OS stack is the point.",
+      "Don't add a third radius, a second shadow, or a second accent without retiring one first.",
+      "Don't exceed 15px type in BetterSoundCloud's own UI, outside the Lyrics, Showcase and Welcome Exceptions.",
+      "Don't grow the chrome past 32px. New affordances go into settings or an overlay.",
+      "Don't style SoundCloud's page from a component stylesheet. Page-level appearance is CSS-only through insertCSS, and no node may be added to their document."
+    ]
+  }
+}

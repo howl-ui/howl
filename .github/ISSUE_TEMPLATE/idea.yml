@@ -1,0 +1,11 @@
+name: An idea
+description: Something Howl should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do?
+      description: And when would you use it?
+    validations:
+      required: true

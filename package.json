@@ -1,0 +1,69 @@
+{
+  "name": "howl",
+  "version": "1.0.0",
+  "description": "Howl — a cleaner SoundCloud for the desktop with bass, speed, pitch and effects. A fork of BetterSoundCloud",
+  "author": {
+    "name": "howl-ui",
+    "email": "372874277+howl-ui@users.noreply.github.com",
+    "url": "https://github.com/howl-ui"
+  },
+  "contributors": [
+    "AlirezaKJ (https://github.com/AlirezaKJ)"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/howl-ui/howl",
+  "repository": "https://github.com/howl-ui/howl",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "blocker:build": "node scripts/build-blocker-engine.mjs",
+    "native:build": "node scripts/build-native.mjs",
+    "dev": "electron-vite dev",
+    "start": "node scripts/start.mjs",
+    "build": "npm run check && electron-vite build",
+    "check": "node scripts/verify-electron.mjs && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.preload.json && tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.plugins.json && svelte-check --tsconfig tsconfig.web.json && eslint . && prettier --check .",
+    "lint": "eslint . --fix",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pack": "npm run build && npm run native:build && electron-builder --dir",
+    "dist:win": "npm run build && node scripts/build-native.mjs --required && electron-builder --win",
+    "dist:msi": "npm run build && node scripts/build-native.mjs --required && electron-builder --win msi -c.extraMetadata.author=Howl",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "smoke:packaged": "node scripts/smoke-packaged.mjs",
+    "todo": "node scripts/todo-overview.mjs --open"
+  },
+  "dependencies": {
+    "@ghostery/adblocker": "2.18.2",
+    "electron-store": "11.0.2",
+    "electron-updater": "6.8.9",
+    "electron-window-state": "5.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "@types/node": "22.19.0",
+    "butterchurn": "3.0.0-beta.5",
+    "butterchurn-presets": "3.0.0-beta.4",
+    "electron": "https://github.com/castlabs/electron-releases#v43.2.0+wvcus",
+    "electron-builder": "26.15.3",
+    "electron-vite": "5.0.0",
+    "eslint": "10.9.1",
+    "eslint-plugin-svelte": "3.23.0",
+    "globals": "17.11.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-svelte": "4.1.1",
+    "signalsmith-stretch": "1.3.2",
+    "svelte": "5.57.0",
+    "svelte-check": "4.7.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.68.0",
+    "vite": "7.3.6",
+    "vitest": "4.1.11"
+  }
+}

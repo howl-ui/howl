@@ -1,0 +1,129 @@
+/**
+ * @name Howl
+ * @author Howl
+ * @version 1.0.0
+ * @mode dark
+ * @description One quiet dark surface, rounded artwork and softer controls. The app store
+ *              badges are gone and the legal links stay faint until you point at them.
+ * @preview #0e1112 #171b1d #eef1f1 #e5263c
+ * @license MIT
+ */
+
+/*
+ * Almost all of it is SoundCloud's own colour variables given other values, rather than rules
+ * for its class names, so new pages and renamed classes still follow. `html body[class]` beats
+ * both SoundCloud's rule for its dark mode and the palette the app puts under a light one.
+ */
+html body[class] {
+  --surface-color: #0e1112;
+  --surface-rgb: 14, 17, 18;
+  --background-surface-color: #0e1112;
+  --primary-color: #eef1f1;
+  --primary-rgb: 238, 241, 241;
+  --font-primary-color: #eef1f1;
+  --secondary-color: #96a1a3;
+  --secondary-rgb: 150, 161, 163;
+  --font-secondary-color: #96a1a3;
+  --link-secondary-color: #96a1a3;
+  --highlight-color: #1f2527;
+  --highlight-rgb: 31, 37, 39;
+  --background-highlight-color: #1f2527;
+  --button-secondary-background-color: #1f2527;
+  --button-secondary-selected-background-color: #1f2527;
+  --button-secondary-active-background-color: #1f2527;
+  --button-tertiary-background-color: #0e1112;
+  --tag-default-background-color: #1f2527;
+  --input-default-background-color: #171b1d;
+  --input-placeholder-background-color: #171b1d;
+  --input-placeholder-font-color: #96a1a3;
+  --input-focused-background-color: #1f2527;
+  --imageBorder-color: transparent;
+}
+
+/*
+ * SoundCloud's newer pages (its home page's columns, a track's page) are another app in a frame,
+ * with colour variables of its own. Without these they stay #121212 boxes on this theme's page.
+ */
+html[class*='mui-theme'] {
+  --mui-palette-background-default: #0e1112;
+  --mui-palette-background-defaultChannel: 14 17 18;
+  --mui-palette-background-paper: #0e1112;
+  --mui-palette-background-paperChannel: 14 17 18;
+  --mui-palette-background-tonal: #171b1d;
+  --mui-palette-background-dark: #171b1d;
+  --mui-palette-background-low: #1b2022;
+  --mui-palette-background-mid: #1f2527;
+  --mui-palette-background-high: #2c3437;
+  --mui-palette-grey-900: #171b1d;
+  --mui-palette-highlight-main: #1f2527;
+  --mui-palette-AppBar-defaultBg: #171b1d;
+  --mui-palette-components-appBar-defaultFill: #1f2527;
+  --mui-palette-components-elevation-outlined: #262d30;
+  --mui-palette-components-divider-main: #262d30;
+  --mui-palette-primary-main: #eef1f1;
+  --mui-palette-primary-contrastText: #0e1112;
+  --mui-palette-text-primary: #eef1f1;
+  --mui-palette-text-secondary: #96a1a3;
+}
+
+/* Artwork, evenly rounded at every size. SoundCloud rounds by 3%, which is nothing on a small
+   sleeve and a lot on a big one. Profile pictures (`image__rounded`) stay circles. */
+html .sc-artwork:not(.image__rounded) {
+  border-radius: 14px;
+}
+
+html .playbackSoundBadge .sc-artwork:not(.image__rounded) {
+  border-radius: 9px;
+}
+
+/* The search box and the buttons under a track share one shape. */
+html .headerSearch__input.sc-input,
+html .sc-button.sc-button-medium,
+html .sc-button.sc-button-small {
+  border-radius: 9999px;
+}
+
+/* What has played, in the cover's colour, or the theme's red instead of SoundCloud's orange. */
+html .playbackTimeline__progressBar,
+html .playbackTimeline__progressHandle,
+html .volume__sliderProgress,
+html .volume__sliderHandle {
+  background-color: var(--bsc-cover-colour, #e5263c);
+  border-color: var(--bsc-cover-colour, #e5263c);
+}
+
+/* The page's own dividers: spacing already does their work. */
+html .sc-border-light-top,
+html .sc-border-light-bottom,
+html .sc-border-light-right {
+  border-color: transparent;
+}
+
+/* "Go mobile", in an app that is already installed. */
+html .sidebarModule.mobileApps {
+  display: none;
+}
+
+/* The legal links and the language, still there and still reachable by keyboard. */
+html .l-footer {
+  opacity: 0.45;
+  transition: opacity 120ms;
+}
+
+html .l-footer:hover,
+html .l-footer:focus-within {
+  opacity: 1;
+}
+
+/* @target chrome */
+:root {
+  --bsc-bg-primary: #0e1112;
+  --bsc-bg-secondary: #171b1d;
+  --bsc-bg-hover: rgb(238 241 241 / 9%);
+  --bsc-text-primary: #eef1f1;
+  --bsc-text-secondary: #96a1a3;
+  --bsc-text-disabled: #4d5759;
+  --bsc-accent: #e5263c;
+  --bsc-frame: #050707;
+  --bsc-border: rgb(238 241 241 / 12%);
+}

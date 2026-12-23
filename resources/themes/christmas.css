@@ -1,0 +1,183 @@
+/**
+ * @name Christmas
+ * @author Howl
+ * @version 1.0.0
+ * @mode dark
+ * @description A pine forest at night: deep green, a string of lights along the top, snow
+ *              settled on the player and a candy cane for what has played. Made for Snow.
+ * @preview #0c1a15 #15281f #f1f7f3 #e0434c #f2c14e
+ * @license MIT
+ */
+
+/* As in Howl's own theme: SoundCloud's colour variables, given other values. */
+html body[class] {
+  --surface-color: #0c1a15;
+  --surface-rgb: 12, 26, 21;
+  --background-surface-color: #0c1a15;
+  --primary-color: #f1f7f3;
+  --primary-rgb: 241, 247, 243;
+  --font-primary-color: #f1f7f3;
+  --secondary-color: #a3b8ad;
+  --secondary-rgb: 163, 184, 173;
+  --font-secondary-color: #a3b8ad;
+  --link-secondary-color: #a3b8ad;
+  --link-color: #f2c14e;
+  --link-rgb: 242, 193, 78;
+  --font-link-color: #f2c14e;
+  --link-standard-color: #f2c14e;
+  --link-standard-hover-color: #f8d98e;
+  --highlight-color: #1d3529;
+  --highlight-rgb: 29, 53, 41;
+  --background-highlight-color: #1d3529;
+  --button-primary-background-color: #f1f7f3;
+  --button-primary-font-color: #0c1a15;
+  --button-secondary-background-color: #1d3529;
+  --button-secondary-selected-background-color: #1d3529;
+  --button-secondary-active-background-color: #1d3529;
+  --button-tertiary-background-color: #0c1a15;
+  --tag-default-background-color: #1d3529;
+  --input-default-background-color: #15281f;
+  --input-placeholder-background-color: #15281f;
+  --input-placeholder-font-color: #a3b8ad;
+  --input-focused-background-color: #1d3529;
+  --imageBorder-color: transparent;
+}
+
+/*
+ * SoundCloud's newer pages (its home page's columns, a track's page) are another app in a frame,
+ * with colour variables of its own. Without these they stay #121212 boxes on this theme's page.
+ */
+html[class*='mui-theme'] {
+  --mui-palette-background-default: #0c1a15;
+  --mui-palette-background-defaultChannel: 12 26 21;
+  --mui-palette-background-paper: #0c1a15;
+  --mui-palette-background-paperChannel: 12 26 21;
+  --mui-palette-background-tonal: #15281f;
+  --mui-palette-background-dark: #15281f;
+  --mui-palette-background-low: #193024;
+  --mui-palette-background-mid: #1d3529;
+  --mui-palette-background-high: #2a4737;
+  --mui-palette-grey-900: #15281f;
+  --mui-palette-highlight-main: #1d3529;
+  --mui-palette-AppBar-defaultBg: #15281f;
+  --mui-palette-components-appBar-defaultFill: #1d3529;
+  --mui-palette-components-elevation-outlined: #24402f;
+  --mui-palette-components-divider-main: #24402f;
+  --mui-palette-primary-main: #f1f7f3;
+  --mui-palette-primary-contrastText: #0c1a15;
+  --mui-palette-text-primary: #f1f7f3;
+  --mui-palette-text-secondary: #a3b8ad;
+}
+
+html .sc-artwork:not(.image__rounded) {
+  border-radius: 14px;
+}
+
+html .playbackSoundBadge .sc-artwork:not(.image__rounded) {
+  border-radius: 9px;
+}
+
+html .headerSearch__input.sc-input,
+html .sc-button.sc-button-medium,
+html .sc-button.sc-button-small {
+  border-radius: 9999px;
+}
+
+/*
+ * The lights: one string of bulbs, and over it the same bulbs lit, every second one in turn. Only
+ * the opacity of a layer changes, four times a second at most, and it takes no click. The blood
+ * drips, when they are on, hang from the same two layers and win.
+ */
+html header.header::before,
+html header.header::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 28px;
+  content: '';
+  pointer-events: none;
+}
+
+html header.header::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='40' viewBox='0 0 432 40'%3E%3Cg transform='translate(18.7 6.4) rotate(13)'%3E%3Ccircle cy='9' r='13' fill='%23ff5a5f' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23ff5a5f' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23ff5a5f'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(89.3 12.3) rotate(-4)'%3E%3Ccircle cy='9' r='13' fill='%236fe3a0' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%236fe3a0' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%236fe3a0'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(162.7 6.4) rotate(13)'%3E%3Ccircle cy='9' r='13' fill='%23ff5a5f' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23ff5a5f' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23ff5a5f'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(233.3 12.3) rotate(-4)'%3E%3Ccircle cy='9' r='13' fill='%236fe3a0' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%236fe3a0' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%236fe3a0'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(306.7 6.4) rotate(13)'%3E%3Ccircle cy='9' r='13' fill='%23ff5a5f' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23ff5a5f' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23ff5a5f'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(377.3 12.3) rotate(-4)'%3E%3Ccircle cy='9' r='13' fill='%236fe3a0' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%236fe3a0' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%236fe3a0'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 302px 28px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='40' viewBox='0 0 432 40'%3E%3Cpath d='M0 1Q72 25 144 1Q216 25 288 1Q360 25 432 1' fill='none' stroke='%232f4a3e' stroke-width='1.6'/%3E%3Cg transform='translate(18.7 6.4) rotate(13)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23c81e2b'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(54.7 12.3) rotate(4)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23d99a1c'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(89.3 12.3) rotate(-4)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%231f8f55'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(125.3 6.4) rotate(-13)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%235aa9cf'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(162.7 6.4) rotate(13)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23c81e2b'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(198.7 12.3) rotate(4)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23d99a1c'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(233.3 12.3) rotate(-4)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%231f8f55'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(269.3 6.4) rotate(-13)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%235aa9cf'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(306.7 6.4) rotate(13)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23c81e2b'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(342.7 12.3) rotate(4)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23d99a1c'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(377.3 12.3) rotate(-4)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%231f8f55'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(413.3 6.4) rotate(-13)'%3E%3Cpath d='M-1.9 0h3.8v4h-3.8z' fill='%2320352c'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%235aa9cf'/%3E%3Cellipse cx='-1.1' cy='7' rx='.8' ry='1.6' fill='%23fff' fill-opacity='.35'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 302px 28px repeat-x;
+}
+
+html header.header::before {
+  z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='40' viewBox='0 0 432 40'%3E%3Cg transform='translate(54.7 12.3) rotate(4)'%3E%3Ccircle cy='9' r='13' fill='%23ffd97a' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23ffd97a' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23ffd97a'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(125.3 6.4) rotate(-13)'%3E%3Ccircle cy='9' r='13' fill='%23bfe9ff' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23bfe9ff' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23bfe9ff'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(198.7 12.3) rotate(4)'%3E%3Ccircle cy='9' r='13' fill='%23ffd97a' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23ffd97a' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23ffd97a'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(269.3 6.4) rotate(-13)'%3E%3Ccircle cy='9' r='13' fill='%23bfe9ff' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23bfe9ff' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23bfe9ff'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(342.7 12.3) rotate(4)'%3E%3Ccircle cy='9' r='13' fill='%23ffd97a' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23ffd97a' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23ffd97a'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3Cg transform='translate(413.3 6.4) rotate(-13)'%3E%3Ccircle cy='9' r='13' fill='%23bfe9ff' fill-opacity='.16'/%3E%3Ccircle cy='9' r='8' fill='%23bfe9ff' fill-opacity='.26'/%3E%3Cpath d='M0 3.4C3.6 3.4 4.4 7 3.4 9.8C2.6 12 1.2 13.6 0 14.6C-1.2 13.6 -2.6 12 -3.4 9.8C-4.4 7 -3.6 3.4 0 3.4Z' fill='%23bfe9ff'/%3E%3Cellipse cx='-1.1' cy='7' rx='1' ry='1.9' fill='%23fff' fill-opacity='.85'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 302px 28px repeat-x;
+  animation: christmas-twinkle 3.2s steps(8) infinite alternate;
+}
+
+@keyframes christmas-twinkle {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.05;
+  }
+}
+
+/* Snow that has settled along the top of the player. SoundCloud hides its outer box. */
+html .playControls.m-visible::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 2px);
+  left: 0;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='16' viewBox='0 0 520 16'%3E%3Cpath d='M0 16V9C40 2 78 3 118 8C160 13 196 11 232 6C276 0 318 3 356 8C398 13 440 12 476 9C494 7 508 8 520 9V16Z' fill='%23f3f8f7'/%3E%3Cpath d='M0 16V12C52 8 96 9 140 12C198 15 252 10 300 9C360 9 420 15 470 13C492 12 508 11 520 12V16Z' fill='%23cfdedb'/%3E%3C/svg%3E") 0 100% / 520px 16px repeat-x;
+  visibility: visible;
+  content: '';
+  pointer-events: none;
+}
+
+/* What has played is a candy cane, in every song's colours. */
+html .playbackTimeline__progressBar,
+html .volume__sliderProgress {
+  background: repeating-linear-gradient(-55deg, #e0434c 0 7px, #f8f3ee 7px 14px);
+}
+
+html .playbackTimeline__progressHandle,
+html .volume__sliderHandle {
+  border-color: #f2c14e;
+  background-color: #f2c14e;
+}
+
+html .sc-border-light-top,
+html .sc-border-light-bottom,
+html .sc-border-light-right {
+  border-color: transparent;
+}
+
+html .sidebarModule.mobileApps {
+  display: none;
+}
+
+html .l-footer {
+  opacity: 0.55;
+}
+
+html .l-footer:hover,
+html .l-footer:focus-within {
+  opacity: 1;
+}
+
+/* @target chrome */
+:root {
+  --bsc-bg-primary: #0c1a15;
+  --bsc-bg-secondary: #15281f;
+  --bsc-bg-hover: rgb(241 247 243 / 10%);
+  --bsc-text-primary: #f1f7f3;
+  --bsc-text-secondary: #a3b8ad;
+  --bsc-text-disabled: #557064;
+  --bsc-accent: #e0434c;
+  --bsc-focus: #f2c14e;
+  --bsc-frame: #06100c;
+  /* The pill's dots are bulbs off the same string. */
+  --bsc-dot-1: #ff5a5f;
+  --bsc-dot-2: #ffd97a;
+  --bsc-dot-3: #6fe3a0;
+  --bsc-dot-4: #bfe9ff;
+  --bsc-border: rgb(241 247 243 / 13%);
+}

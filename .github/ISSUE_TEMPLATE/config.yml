@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions
+    url: https://github.com/howl-ui/howl#questions
+    about: Songs that won't play, Google sign-in and other common ones are answered here
