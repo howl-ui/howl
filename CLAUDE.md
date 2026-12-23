@@ -599,6 +599,13 @@ Patterns:
 - Waiting for an element: observe `document.body` (`childList`, `subtree`) and stop as soon as it
   appears. SoundCloud's player bar (`.playControls`) is drawn after DOMContentLoaded and then
   survives in-app navigation (measured).
+- **Long lists skip the rows out of sight** (`OFFSCREEN_ROWS` in content-css.ts, always on):
+  `content-visibility: auto` on `.lazyLoadingList__list > li`. SoundCloud keeps every row it loaded, two
+  waveform canvases each, and sorting them into layers took 15 ms of every frame: 28 frames a second
+  at 150 rows, 70 with this, and it was as slow with none of our styles (2026-12-23). The row in use is
+  left out, since a skipped row clips what hangs out of it. Weather and themes cost next to nothing
+  there. **Measure by turns** (A, B, A, B): the first scroll of a page draws its waveforms and is
+  always the slowest, which once made the snow look guilty.
 - **Page lifecycle.** Watchers are torn down only on a real unload: a `pagehide` that is
   `isTrusted` and not `persisted`. Never act on a lifecycle event without checking `isTrusted` —
   the page can dispatch fake ones, and a single fake `pagehide` once switched every watcher off.
@@ -1902,6 +1909,11 @@ player without artwork, and the page-status screens.
   does not change it. Main sends the rail every other frame of the engine's (and the mini player,
   while there is no artwork); `setCharacterShown` keeps the engine running for it while a track is
   loaded, with §21's 0.1 s delay. No frames, and it shakes by itself as before.
+- **Small endless animations are moved by a timer** (`moveByHand` in lib/by-hand.ts): the character's 12
+  times a second, everything on the pill 20. Chromium runs an animation at the screen's rate even in
+  `steps()`, which on this 239 Hz screen took a third of a core, minimized; now it is half that
+  (2026-12-23). Give a new one the same. Not for the weather over a page or a panel: this redraws on
+  the page's own thread, so it suits small things only.
 - Without the music it moves a few times a second in steps, whatever the system says about motion: which of the two it
   is doing is what it is there to say.
 

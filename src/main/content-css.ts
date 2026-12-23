@@ -129,6 +129,19 @@ export interface ContentCssOptions {
   reserve: number | null
 }
 
+/**
+ * SoundCloud's long lists (a profile's tracks, likes, search, followers) keep every row they ever
+ * loaded, two waveform canvases each, and Chromium sorts all of it into layers again for every
+ * frame of a scroll: with 150 rows, 28 frames a second, with or without our styles. Rows out of
+ * sight are skipped instead: 70 (both measured 2026-12-23).
+ *
+ * A row keeps the height it had when it was last seen; until then it is taken for a usual one. The
+ * row under the pointer or the keyboard is left alone, since a skipped row also clips what hangs
+ * out of it, such as a menu.
+ */
+const OFFSCREEN_ROWS = `.lazyLoadingList__list > li { contain-intrinsic-block-size: auto 180px; }
+.lazyLoadingList__list > li:not(:hover, :focus-within) { content-visibility: auto; }`
+
 export function buildContentCss({
   fullWidth,
   reserve,
@@ -164,7 +177,8 @@ export function buildContentCss({
     // Themes may use `--bsc-cover` (the playing track's artwork). Its real value lives in a
     // separate, more specific sheet that changes once per track; this is the default for
     // when nothing is playing. See `coverCss` in src/shared/themes.ts.
-    ':root { --bsc-cover: none; }'
+    ':root { --bsc-cover: none; }',
+    OFFSCREEN_ROWS
   ]
 
   // A theme restyles everything above; everything below keeps SoundCloud's controls clickable

@@ -19,6 +19,13 @@ describe('buildContentCss', () => {
     }
   })
 
+  it('skips the rows of a long list that are out of sight, but never the one in use', () => {
+    const css = stylesheet(false, null)
+    expect(css).toMatch(/> li:not\(:hover, :focus-within\) \{ content-visibility: auto; \}/)
+    // On the row whatever the pointer does, or it would forget its height.
+    expect(css).toContain('> li { contain-intrinsic-block-size: auto')
+  })
+
   it('widens the two bars with min-width, never width', () => {
     const css = stylesheet(true, null)
     expect(css).toContain('.header__inner, .playControls__wrapper')

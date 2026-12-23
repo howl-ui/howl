@@ -4,6 +4,7 @@
   import type { NowPlaying } from '@shared/now-playing'
   import { formatClock } from '@shared/showcase'
   import Howler from '../lib/Howler.svelte'
+  import { moveByHand } from '../lib/by-hand'
   import { howlVolume } from '../lib/howl-volume.svelte'
   import { sungLine } from '../lib/sung-line.svelte'
   import { wheelSteps } from '../lib/wheel-steps'
@@ -108,7 +109,10 @@
       sung.follow(now)
     })
     void sound.read()
+    // The dots, and the weather too: so little of it is on the pill that drawing it is cheap.
+    const stopMoving = moveByHand(document, 20)
     return () => {
+      stopMoving()
       if (sayTimer) clearTimeout(sayTimer)
       if (seekTimer) clearTimeout(seekTimer)
       stop()

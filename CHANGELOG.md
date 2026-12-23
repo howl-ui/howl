@@ -3,6 +3,14 @@
 Howl is a fork of [BetterSoundCloud](https://github.com/AlirezaKJ/BetterSoundCloud). Its own
 versions start at 1.0.0; everything below that entry is BetterSoundCloud's history.
 
+## 1.0.1 (2026-12-23)
+
+- **Long lists scroll smoothly**: a profile's tracks, likes, search results and followers slowed down
+  the further you went, since SoundCloud keeps every row it ever loaded. Rows out of sight are now
+  skipped, which draws a long list more than twice as often.
+- **Lighter while minimized**: the pill, the mini player and the character take about half the
+  processor they did, and move as before.
+
 ## 1.0.0 (2026-12-22)
 
 The first version of the fork, from BetterSoundCloud's code after 0.9.0.

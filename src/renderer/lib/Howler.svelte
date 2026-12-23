@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import type { Pose } from '@shared/dance'
   import faceUrl from '../../../resources/art/face.png?inline'
   import mouthUrl from '../../../resources/art/mouth.png?inline'
   import smallFaceUrl from '../../../resources/art/face-small.png?inline'
   import smallMouthUrl from '../../../resources/art/mouth-small.png?inline'
+  import { moveByHand } from './by-hand'
 
   /*
    * The character from the app's logo, in ink: howling while something plays, asleep while nothing
@@ -29,11 +31,15 @@
 
   const dancing = $derived(howling ? pose : null)
 
+  let drawn: HTMLElement
+  onMount(() => moveByHand(drawn, 12))
+
   // Where each picture was cut from the drawing, so the mouth and the sound are drawn in its places.
   const view = $derived(small ? '172 60 390 390' : '128 20 480 480')
 </script>
 
 <span
+  bind:this={drawn}
   class="howler"
   class:howling
   class:dancing
